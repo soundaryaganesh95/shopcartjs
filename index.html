@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fef08a;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 2em;
+      overflow: hidden;
+      white-space: nowrap;
+      
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .products {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .product img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .gif-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+    }
+
+    .product button {
+      margin-top: 10px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .product button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .cart {
+      margin-top: 40px;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      padding: 10px 0;
+    }
+
+    .cart-item input {
+      width: 50px;
+      text-align: center;
+    }
+
+    .cart-item button {
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cart-item button:hover {
+      background-color: #dc2626;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .cart-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .clear-btn {
+      background-color: gray;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .checkout-btn {
+      background-color: #22c55e;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      background-color: #4b5563;
+    }
+
+    .checkout-btn:hover {
+      background-color: #16a34a;
+    }
+  </style>
+</head>
+<body>
+    <marquee behavior="scroll" direction="left" scrollamount="10">
+        <h2><img src="shopping.gif" width="80" alt="shopping"> Welcome!! to Shopping Page!!</h2>
+      </marquee>
+  <h1><img src="shop.gif" width="80">🛒 😃 Shopping Cart</h1>
+
+  <div class="products">
+    <div class="product" data-id="1" data-name="T-shirt" data-price="499">
+      <img src="shirt.jpg" alt="T-shirt">
+      
+      <h3>T-shirt</h3>
+      <p>₹499</p>
+      <button onclick="addToCart(1)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="2" data-name="Shoes" data-price="899">
+      <img src="shoes.webp" alt="Shoes">
+     
+      <h3>Shoes</h3>
+      <p>₹899</p>
+      <button onclick="addToCart(2)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="3" data-name="Watch" data-price="1299">
+      <img src="watch.jpg" alt="Watch">
+      
+      <h3>Watch</h3>
+      <p>₹1299</p>
+      <button onclick="addToCart(3)">Add to Cart</button>
+    </div>
+
+    <!-- 🔽 All your products below remain the same 🔽 -->
+    <div class="product" data-id="4" data-name="Drawing Book" data-price="299">
+      <img src="book.jpg" alt="Drawing Book">
+     
+      <h3>Drawing Book</h3>
+      <p>₹299</p>
+      <button onclick="addToCart(4)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="5" data-name="Geometry Box" data-price="199">
+      <img src="box.jpg" alt="Geometry Box">
+     
+      <h3>Geometry Box</h3>
+      <p>₹199</p>
+      <button onclick="addToCart(5)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="6" data-name="Calculator" data-price="499">
+      <img src="calculator.jpg" alt="Calculator">
+     
+      <h3>Calculator</h3>
+      <p>₹499</p>
+      <button onclick="addToCart(6)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="7" data-name="Charger" data-price="699">
+      <img src="charger.webp" alt="Charger">
+     
+      <h3>Charger</h3>
+      <p>₹699</p>
+      <button onclick="addToCart(7)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="8" data-name="Eraser" data-price="49">
+      <img src="eraser.jpg" alt="Eraser">
+    
+      <h3>Eraser</h3>
+      <p>₹49</p>
+      <button onclick="addToCart(8)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="9" data-name="Headphones" data-price="999">
+      <img src="headphones.jpg" alt="Headphones">
+     
+      <h3>Headphones</h3>
+      <p>₹999</p>
+      <button onclick="addToCart(9)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="10" data-name="Keyboard" data-price="799">
+      <img src="keyboard.jpg" alt="Keyboard">
+     
+      <h3>Keyboard</h3>
+      <p>₹799</p>
+      <button onclick="addToCart(10)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="11" data-name="Laptop" data-price="29999">
+      <img src="laptop.jpg" alt="Laptop">
+     
+      <h3>Laptop</h3>
+      <p>₹29999</p>
+      <button onclick="addToCart(11)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="12" data-name="Mobile Cover" data-price="199">
+      <img src="mobilecover.jpg" alt="Mobile Cover">
+     
+      <h3>Mobile Cover</h3>
+      <p>₹199</p>
+      <button onclick="addToCart(12)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="13" data-name="Mouse" data-price="299">
+      <img src="mouse.jpg" alt="Mouse">
+     
+      <h3>Mouse</h3>
+      <p>₹299</p>
+      <button onclick="addToCart(13)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="14" data-name="Pen" data-price="59">
+      <img src="pen.jpg" alt="Pen">
+  
+      <h3>Pen</h3>
+      <p>₹59</p>
+      <button onclick="addToCart(14)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="15" data-name="Pencil" data-price="39">
+      <img src="pencil.jpg" alt="Pencil">
+  
+      <h3>Pencil</h3>
+      <p>₹39</p>
+      <button onclick="addToCart(15)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="16" data-name="Sketch" data-price="159">
+      <img src="sketch.jpg" alt="Sketch">
+      
+      <h3>Sketch</h3>
+      <p>₹159</p>
+      <button onclick="addToCart(16)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-id="17" data-name="Stickers" data-price="99">
+      <img src="stickers.jpg" alt="Stickers">
+     
+      <h3>Stickers</h3>
+      <p>₹99</p>
+      <button onclick="addToCart(17)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="cart">
+    <h2>🛍️ Your Cart</h2>
+    <div id="cart-items"></div>
+    <div class="total">Total: ₹<span id="total">0</span></div>
+    <div class="cart-actions">
+      <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    const cart = [];
+
+    function addToCart(id) {
+      const product = document.querySelector(`.product[data-id='${id}']`);
+      const name = product.getAttribute("data-name");
+      const price = parseInt(product.getAttribute("data-price"));
+
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ id, name, price, quantity: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQuantity(id, value) {
+      const item = cart.find((i) => i.id === id);
+      if (item && value > 0) {
+        item.quantity = parseInt(value);
+      }
+      renderCart();
+    }
+
+    function removeItem(id) {
+      const index = cart.findIndex((i) => i.id === id);
+      if (index !== -1) cart.splice(index, 1);
+      renderCart();
+    }
+
+    function clearCart() {
+      cart.length = 0;
+      renderCart();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("🛒 Your cart is empty!");
+      } else {
+        const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+        alert(`🎉 Order placed successfully!\nTotal amount: ₹${total}`);
+        clearCart();
+      }
+    }
+
+    function renderCart() {
+      const cartContainer = document.getElementById("cart-items");
+      const totalSpan = document.getElementById("total");
+      cartContainer.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        cartContainer.innerHTML += `
+          <div class="cart-item">
+            <div>${item.name} - ₹${item.price}</div>
+            <input type="number" min="1" value="${item.quantity}" onchange="updateQuantity(${item.id}, this.value)">
+            <div>₹${subtotal}</div>
+            <button onclick="removeItem(${item.id})">Remove</button>
+          </div>
+        `;
+      });
+
+      totalSpan.textContent = total;
+    }
+  </script>
+</body>
+</html>
